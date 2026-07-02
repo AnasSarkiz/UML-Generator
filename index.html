@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Usecase UML Studio</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside class="left-rail">
+        <div class="brand">
+          <div class="brand-mark">UC</div>
+          <div>
+            <h1>Usecase UML Studio</h1>
+            <p>JSON-driven UML editor</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Diagrams</h2>
+            <button id="addDiagramButton" class="icon-button" title="Add diagram">+</button>
+          </div>
+          <div id="diagramList" class="diagram-list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Add Node</h2>
+          <div class="tool-grid">
+            <button class="tool-button" data-add-node="actor">Actor</button>
+            <button class="tool-button" data-add-node="usecase">Use case</button>
+            <button class="tool-button" data-add-node="system">System</button>
+            <button class="tool-button" data-add-node="note">Note</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Relationship Tool</h2>
+          <div class="tool-grid edge-tools">
+            <button class="tool-button" data-edge-tool="association">Association</button>
+            <button class="tool-button" data-edge-tool="include">&lt;&lt;include&gt;&gt;</button>
+            <button class="tool-button" data-edge-tool="extend">&lt;&lt;extend&gt;&gt;</button>
+            <button class="tool-button" data-edge-tool="generalization">Generalize</button>
+          </div>
+          <p id="edgeToolHint" class="hint">Choose a relationship, then click source and target nodes.</p>
+        </section>
+
+        <section class="panel">
+          <h2>JSON</h2>
+          <div class="stack">
+            <button id="copyJsonButton" class="wide-button">Copy JSON</button>
+            <button id="downloadJsonButton" class="wide-button">Download JSON</button>
+            <button id="applyJsonButton" class="wide-button">Apply JSON</button>
+          </div>
+          <textarea id="jsonText" spellcheck="false" placeholder="Exported or edited JSON appears here."></textarea>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <strong id="activeTitle">Diagram</strong>
+            <span id="routeStats" class="muted"></span>
+          </div>
+          <div class="topbar-actions">
+            <button id="routeButton">Auto route</button>
+            <button id="fitButton">Fit canvas</button>
+            <button id="copySvgButton">Copy SVG</button>
+            <button id="downloadSvgButton">Download SVG</button>
+            <button id="resetButton" class="danger">Reset sample</button>
+          </div>
+        </header>
+        <div id="canvasHost" class="canvas-host"></div>
+      </main>
+
+      <aside class="right-rail">
+        <section class="panel inspector">
+          <h2>Inspector</h2>
+          <div id="inspectorContent"></div>
+        </section>
+        <section class="panel">
+          <h2>Routing Notes</h2>
+          <ul class="notes">
+            <li>Connectors are recalculated from JSON every render.</li>
+            <li>The router avoids node bounding boxes like a schematic trace solver.</li>
+            <li>Crossing connectors render with small bridge jumps.</li>
+            <li>Use manual x/y values when you need exact page layout.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

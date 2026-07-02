@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eduverse.local/usecase-diagram.schema.json",
+  "title": "Usecase UML Studio Model",
+  "type": "object",
+  "required": ["version", "diagrams"],
+  "properties": {
+    "version": { "type": "string" },
+    "project": { "type": "string" },
+    "diagrams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "boundary", "canvas", "nodes", "edges"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "boundary": {
+            "type": "object",
+            "required": ["label", "x", "y", "w", "h"],
+            "properties": {
+              "label": { "type": "string" },
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "w": { "type": "number" },
+              "h": { "type": "number" }
+            }
+          },
+          "canvas": {
+            "type": "object",
+            "required": ["w", "h"],
+            "properties": {
+              "w": { "type": "number" },
+              "h": { "type": "number" }
+            }
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "kind", "label", "x", "y"],
+              "properties": {
+                "id": { "type": "string" },
+                "kind": { "enum": ["actor", "usecase", "system", "note"] },
+                "label": { "type": "string" },
+                "x": { "type": "number" },
+                "y": { "type": "number" },
+                "w": { "type": "number" },
+                "h": { "type": "number" },
+                "color": { "type": "string" },
+                "abstract": { "type": "boolean" }
+              }
+            }
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "from", "to", "kind"],
+              "properties": {
+                "id": { "type": "string" },
+                "from": { "type": "string" },
+                "to": { "type": "string" },
+                "kind": { "enum": ["association", "include", "extend", "generalization"] },
+                "label": { "type": "string" },
+                "condition": { "type": "string" },
+                "fromAnchor": { "enum": ["left", "right", "top", "bottom"] },
+                "toAnchor": { "enum": ["left", "right", "top", "bottom"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
